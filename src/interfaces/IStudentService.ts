@@ -6,7 +6,7 @@ import {
 
 export interface IStudentService {
     registerStudent(data: CreateStudentRequest): Student;
-    getAllStudents(): Student[];
+    getAllStudents(): readonly Student[];
     getStudentById(id: number): Student | undefined;
     updateStudent(id: number, data: UpdateStudentRequest): boolean;
     deleteStudent(id: number): boolean;

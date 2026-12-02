@@ -3,7 +3,7 @@ import { UpdateStudentRequest } from "./StudentDTO";
 
 export interface IStudentRepository {
     add(student: Student): void;
-    findAll(): Student[];
+    findAll(): readonly Student[];
     findById(id: number): Student | undefined;
     update(id: number, data: UpdateStudentRequest): boolean;
     delete(id: number): boolean;

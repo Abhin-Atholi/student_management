@@ -48,7 +48,6 @@ src/
 Client → Routes → Controller → Service → Repository → In-memory Storage
 
 The response follows the reverse flow back to the client.
-```
 
 
 

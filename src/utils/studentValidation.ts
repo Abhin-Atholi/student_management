@@ -1,13 +1,21 @@
 import { CreateStudentRequest, UpdateStudentRequest } from "../interfaces/StudentDTO";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ALLOWED_UPDATE_FIELDS = ["name", "email", "course"];
+
+function isNonEmptyString(value: unknown): value is string {
+    return typeof value === "string" && value.trim().length > 0;
+}
+
+function isValidEmail(value: unknown): value is string {
+    return typeof value === "string" && EMAIL_REGEX.test(value);
+}
+
 export function validateCreateStudent(data: any): data is CreateStudentRequest {
     return (
-        typeof data?.name === "string" &&
-        data.name.trim().length > 0 &&
-        typeof data?.email === "string" &&
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) &&
-        typeof data?.course === "string" &&
-        data.course.trim().length > 0
+        isNonEmptyString(data?.name) &&
+        isValidEmail(data?.email) &&
+        isNonEmptyString(data?.course)
     );
 }
 
@@ -16,26 +24,24 @@ export function validateUpdateStudent(data: any): data is UpdateStudentRequest {
         return false;
     }
 
-    const allowedFields = ["name", "email", "course"];
+    const keys = Object.keys(data);
 
-    if (Object.keys(data).length === 0 ||
-        Object.keys(data).some(key => !allowedFields.includes(key))) {
+    if (
+        keys.length === 0 ||
+        keys.some(key => !ALLOWED_UPDATE_FIELDS.includes(key))
+    ) {
         return false;
     }
 
-    if (data.name !== undefined &&
-        (typeof data.name !== "string" || !data.name.trim())) {
+    if (data.name !== undefined && !isNonEmptyString(data.name)) {
         return false;
     }
 
-    if (data.email !== undefined &&
-        (typeof data.email !== "string" ||
-         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))) {
+    if (data.email !== undefined && !isValidEmail(data.email)) {
         return false;
     }
 
-    if (data.course !== undefined &&
-        (typeof data.course !== "string" || !data.course.trim())) {
+    if (data.course !== undefined && !isNonEmptyString(data.course)) {
         return false;
     }
 

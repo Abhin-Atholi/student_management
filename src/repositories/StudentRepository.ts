@@ -9,7 +9,7 @@ export class StudentRepository implements IStudentRepository {
         this.students.push(student);
     }
 
-    findAll(): Student[] {
+    findAll(): readonly Student[] {
         return [...this.students];
     }
 
@@ -18,20 +18,20 @@ export class StudentRepository implements IStudentRepository {
     }
 
     update(id: number, data: UpdateStudentRequest): boolean {
-    const student = this.findById(id);
+        const student = this.findById(id);
 
-    if (!student) {
-        return false;
+        if (!student) {
+            return false;
+        }
+
+        student.updateProfile(data.name, data.email);
+
+        if (data.course !== undefined) {
+            student.updateCourse(data.course);
+        }
+
+        return true;
     }
-
-    student.updateProfile(data.name, data.email);
-
-    if (data.course !== undefined) {
-        student.updateCourse(data.course);
-    }
-
-    return true;
-}
 
     delete(id: number): boolean {
         const index = this.students.findIndex(student => student.id === id);

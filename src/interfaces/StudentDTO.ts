@@ -5,15 +5,10 @@ export interface StudentFields {
 }
 
 // Data required when registering a student
-export type CreateStudentRequest = Pick<
-    StudentFields,
-    "name" | "email" | "course"
->;
+export type CreateStudentRequest = StudentFields;
 
 // Fields allowed during an update
-export type UpdateStudentRequest = Partial<
-    Pick<StudentFields, "name" | "email" | "course">
->;
+export type UpdateStudentRequest = Partial<StudentFields>;
 
 // Data returned by the API
 export type StudentResponse = Readonly<{

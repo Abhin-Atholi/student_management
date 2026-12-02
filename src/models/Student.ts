@@ -19,6 +19,6 @@ export class Student extends User {
     }
     
     updateCourse(course: string): void {
-    this.course = course;
-}
+        this.course = course;
+    }
 }

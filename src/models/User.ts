@@ -16,7 +16,7 @@ export abstract class User {
     abstract getRole(): string;
     
     updateProfile(name?: string, email?: string): void {
-    if (name !== undefined) this.name = name;
-    if (email !== undefined) this.email = email;
-}
+        if (name !== undefined) this.name = name;
+        if (email !== undefined) this.email = email;
+    }
 }

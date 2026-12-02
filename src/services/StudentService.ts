@@ -7,16 +7,17 @@ import {
 } from "../interfaces/StudentDTO";
 
 export class StudentService implements IStudentService {
+    private nextId = 1;
 
     constructor(private studentRepository: IStudentRepository) {}
 
     registerStudent(data: CreateStudentRequest): Student {
-        if (!data.name || !data.email || !data.course) {
+        if (!data.name?.trim() || !data.email?.trim() || !data.course?.trim()) {
             throw new Error("All fields are required");
         }
 
         const student = new Student(
-            Date.now(),
+            this.nextId++,
             data.name,
             data.email,
             data.course
@@ -27,7 +28,7 @@ export class StudentService implements IStudentService {
         return student;
     }
 
-    getAllStudents(): Student[] {
+    getAllStudents(): readonly Student[] {
         return this.studentRepository.findAll();
     }
 
